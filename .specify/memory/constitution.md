@@ -1,55 +1,59 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!-- SYNC IMPACT REPORT:
+Version change: N/A (initial) → 1.0.0
+Modified principles: N/A
+Added sections: All sections (initial creation)
+Removed sections: N/A
+Templates requiring updates:
+  - .specify/templates/plan-template.md ✅ updated
+  - .specify/templates/spec-template.md ✅ updated
+  - .specify/templates/tasks-template.md ✅ updated
+  - .specify/templates/commands/*.md ⚠ pending review
+Follow-up TODOs: None
+-->
+
+# Multi-phase Todo Application Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### Simplicity First
+Every phase starts with the simplest viable implementation; Start with in-memory console app in Phase I, add complexity incrementally across phases; YAGNI principles applied rigorously to avoid premature optimization.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### Incremental Evolution
+Each phase builds cleanly on the previous phase; Clear migration path between phases; Backward compatibility preserved unless explicitly documented; Each phase must be independently runnable and testable.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### Separation of Concerns
+Clear boundaries between logic, storage, API, UI, AI, and infrastructure components; Deterministic behavior required for non-AI components; Each component has a single, well-defined responsibility.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### Observability and Debuggability
+All phases must be observable and debuggable; Structured logging required from Phase I; Clear error messages and diagnostic information; Deterministic behavior for non-AI components.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### Technology Standards by Phase
+Phase I: Python console app using standard library only; Phase II: Next.js frontend, FastAPI backend, SQLModel ORM, Neon PostgreSQL; Phase III: OpenAI ChatKit, Agents SDK, Official MCP SDK; Phase IV: Dockerized services on Kubernetes; Phase V: Event-driven, cloud-native architecture.
 
-### [PRINCIPLE_6_NAME]
+### Quality Requirements
+Phase I: Clear CLI UX with intuitive commands; Phase II: OpenAPI-documented REST API; Phase III: Explainable and bounded AI behavior; Phase IV: Production-aligned Kubernetes manifests; Phase V: Scalable, fault-tolerant workflows.
 
+## Constraints and Standards
 
-[PRINCIPLE__DESCRIPTION]
+### Phase-Specific Constraints
+Phase I: No external storage (fully in-memory), no AI components, no cloud dependencies; Phase II: No AI components, no cloud dependencies; Phase III: No cloud dependencies before Phase V; Phases IV-V: Infrastructure-as-code required.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+### Technology and Security Standards
+All credentials and secrets must be environment-based; Code must follow idiomatic best practices of chosen stack; Explicit documentation required for architectural decisions and tradeoffs; All phases must have unit tests for core business logic.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### Testing Standards
+Unit tests required for core business logic in every phase; Integration tests for API and database layers (Phase II+); Contract tests for AI-agent interactions (Phase III); Deployment validation checks for Kubernetes and cloud setups (Phase IV–V).
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+## Documentation Standards
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### Phase Documentation Requirements
+README per phase explaining setup, run, and design decisions; Explicit phase goals and acceptance criteria; Migration notes explaining how each phase evolves from the previous one.
+
+### Success Criteria by Phase
+Phase I: Fully functional in-memory console Todo app; Phase II: End-to-end web-based Todo system with persistence; Phase III: Natural-language AI Todo assistant using MCP + agents; Phase IV: Locally deployable Kubernetes-based system; Phase V: Production-grade, scalable cloud-native Todo platform.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+All development must comply with these constitutional principles; Phase boundaries must be respected with no cross-phase dependencies; Architectural decisions that impact multiple phases require explicit documentation; Each phase must maintain its own test suite and quality gates; Changes to this constitution require explicit approval and migration planning.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-01-02 | **Last Amended**: 2026-01-02

@@ -1,0 +1,2 @@
+# Python 3.13+ requirements for Phase I In-Memory Console Todo App
+# Using standard library only - no external dependencies
